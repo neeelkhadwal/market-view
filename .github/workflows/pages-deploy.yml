@@ -28,7 +28,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v3
         with:
-          enable-cache: true
+          enable-cache: false  # re-enable once a uv.lock is committed
 
       - name: Set up Python
         run: uv python install 3.12
