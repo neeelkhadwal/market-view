@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import sys
+from typing import cast
 
 import structlog
 
@@ -29,4 +30,5 @@ def configure_logging(level: str = "INFO") -> None:
 
 
 def get_logger(name: str | None = None) -> structlog.stdlib.BoundLogger:
-    return structlog.get_logger(name)
+    # structlog.get_logger has loose typing; cast for strict mypy.
+    return cast(structlog.stdlib.BoundLogger, structlog.get_logger(name))

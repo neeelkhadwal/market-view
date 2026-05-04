@@ -25,9 +25,9 @@ def test_constraints_file_parses() -> None:
     statements = _split_statements(constraints.read_text())
     # Source doc §18 lists ~20 baseline constraints + indexes.
     assert len(statements) >= 15
-    assert all(
-        s.upper().startswith(("CREATE CONSTRAINT", "CREATE INDEX")) for s in statements
-    ), "every statement should be a CREATE CONSTRAINT or CREATE INDEX"
+    assert all(s.upper().startswith(("CREATE CONSTRAINT", "CREATE INDEX")) for s in statements), (
+        "every statement should be a CREATE CONSTRAINT or CREATE INDEX"
+    )
 
 
 def test_api_app_importable() -> None:
