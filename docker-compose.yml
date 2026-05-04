@@ -1,0 +1,97 @@
+# Local dev stack. Mirrors the hosted free-tier topology:
+#   neo4j      ↔ Neo4j AuraDB Free
+#   postgres   ↔ Supabase Free (Postgres + pgvector)
+#   minio      ↔ Cloudflare R2 Free (S3-compatible)
+#
+# Usage:
+#   docker compose up -d
+#   docker compose logs -f
+#   docker compose down                # keep volumes
+#   docker compose down -v             # wipe volumes
+
+name: market-view
+
+services:
+  neo4j:
+    image: neo4j:5-community
+    container_name: market-view-neo4j
+    restart: unless-stopped
+    ports:
+      - "7474:7474"   # HTTP browser
+      - "7687:7687"   # Bolt
+    environment:
+      NEO4J_AUTH: "neo4j/changeme-local-only"
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*"
+      NEO4J_server_memory_heap_initial__size: "512m"
+      NEO4J_server_memory_heap_max__size: "1G"
+      NEO4J_server_memory_pagecache_size: "512m"
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://localhost:7474 >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  postgres:
+    # timescaledb-ha bundles TimescaleDB + pgvector + postgis on Postgres 16
+    image: timescale/timescaledb-ha:pg16
+    container_name: market-view-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: marketview
+      POSTGRES_USER: marketview
+      POSTGRES_PASSWORD: changeme-local-only
+    volumes:
+      - postgres_data:/home/postgres/pgdata/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marketview -d marketview"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  minio:
+    image: minio/minio:latest
+    container_name: market-view-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # web console
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # One-shot: creates the default S3 bucket on startup
+  minio-init:
+    image: minio/mc:latest
+    container_name: market-view-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+        mc alias set local http://minio:9000 minioadmin minioadmin &&
+        mc mb -p local/marketview || true &&
+        echo 'minio bucket ready'
+      "
+    restart: "no"
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  postgres_data:
+  minio_data:

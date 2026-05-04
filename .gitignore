@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Docker volumes (if mounted to host paths during dev)
+docker/data/
+
+# MkDocs build output
+site/
+
+# Node / Next.js (for ui/)
+node_modules/
+.next/
+out/
+
+# Logs
+*.log
+
+# Local-only data dumps (use Releases/LFS for shared data)
+*.parquet
+data/
+snapshots/
