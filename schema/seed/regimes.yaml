@@ -1,0 +1,95 @@
+# Macro regime taxonomy. 6 regimes cover the post-1980 record. Two are tagged
+# active for the current (April 2026) hybrid environment, per the source design
+# doc's foreword. Edit `active: true` and `co_active_with` to retag.
+#
+# Schema:
+#   id              — :Regime PK; STRING, prefix REGIME_
+#   name            — display label
+#   category        — one of GOLDILOCKS | REFLATION | STAGFLATION | SLOWDOWN |
+#                     CRISIS | NARRATIVE_DOMINATED
+#   active          — BOOL, this regime is currently in effect
+#   started         — DATE the regime began (approximate)
+#   ended           — DATE it ended (null if active)
+#   co_active_with  — optional :Regime id this one is hybridised with
+#   description     — human-readable summary
+#   historical_eras — non-normative, for documentation
+
+- id: REGIME_GOLDILOCKS
+  name: Goldilocks
+  category: GOLDILOCKS
+  active: false
+  started: null
+  ended: null
+  description: >-
+    Trend growth, low and stable inflation, easing or stable Fed.
+    Multiples expand. Tech and consumer discretionary lead. Defensives lag.
+  historical_eras: ["2014-2019", "2024-H2"]
+
+- id: REGIME_REFLATION
+  name: Reflation
+  category: REFLATION
+  active: false
+  started: null
+  ended: null
+  description: >-
+    Accelerating growth, rising inflation, rising yields. Cyclicals,
+    financials, energy, small caps lead. Long-duration tech lags.
+  historical_eras: ["2003-2006", "2021"]
+
+- id: REGIME_STAGFLATION
+  name: Stagflation (full)
+  category: STAGFLATION
+  active: false
+  started: null
+  ended: null
+  description: >-
+    Slowing growth, rising or sticky inflation, hawkish or paralyzed Fed.
+    Energy and hard assets lead. Almost everything else struggles.
+    Multiples compress.
+  historical_eras: ["1973-1982", "2022"]
+
+- id: REGIME_SLOWDOWN
+  name: Deflation / Slowdown
+  category: SLOWDOWN
+  active: false
+  started: null
+  ended: null
+  description: >-
+    Falling growth, falling inflation, easing Fed. Long-duration assets,
+    quality, defensives lead. Cyclicals lag.
+  historical_eras: ["2008-2009-transition", "2015-2016"]
+
+- id: REGIME_CRISIS
+  name: Crisis
+  category: CRISIS
+  active: false
+  started: null
+  ended: null
+  description: >-
+    Liquidation regime. Correlations go to one. Cash and Treasuries lead.
+    Everything else falls regardless of fundamentals.
+  historical_eras: ["2008-Q4", "2020-03"]
+
+- id: REGIME_NARRATIVE_DOMINATED_AI
+  name: Narrative-Dominated (AI)
+  category: NARRATIVE_DOMINATED
+  active: true
+  started: 2023-01-01
+  ended: null
+  co_active_with: REGIME_STAGFLATION_LITE_2026
+  description: >-
+    AI capex narrative drives Mag-7 valuations independent of normal
+    rate-multiple relationships. Suppressed: rates → tech multiple edge.
+  historical_eras: ["2023-present"]
+
+- id: REGIME_STAGFLATION_LITE_2026
+  name: Stagflation-Lite 2026
+  category: STAGFLATION
+  active: true
+  started: 2026-01-01
+  ended: null
+  co_active_with: REGIME_NARRATIVE_DOMINATED_AI
+  description: >-
+    Macro fragment of the 2026 hybrid: slow job growth, sticky inflation,
+    energy spike from Iran. Coexists with narrative-dominated index leadership.
+  historical_eras: ["2026"]

@@ -24,10 +24,14 @@ uv sync                           # or: pip install -e ".[dev]"
 # 4. Apply schema constraints to the empty Neo4j
 python -m kg.bootstrap
 
-# 5. Verify
+# 5. Load the static seed (sectors, regimes, indicators, S&P 100, sector maps)
+market-view seed validate          # parse + cross-ref check, no DB needed
+market-view seed apply             # MERGE everything into Neo4j (idempotent)
+
+# 6. Verify
 pytest -m "not integration"
 
-# 6. Start the API
+# 7. Start the API
 uvicorn api.main:app --reload
 # → http://localhost:8000/health
 # → http://localhost:7474           Neo4j browser (neo4j / changeme-local-only)

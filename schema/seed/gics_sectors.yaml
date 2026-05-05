@@ -1,0 +1,79 @@
+# GICS sector hierarchy. Top-level (11 sectors) is canonical and stable.
+# Industry-group / industry / sub-industry levels included only where the
+# sector_maps reference them. Add more as needed.
+#
+# Schema:
+#   gics_code   — STRING, MSCI/S&P GICS code (PK)
+#   name        — display label
+#   level       — SECTOR | INDUSTRY_GROUP | INDUSTRY | SUB_INDUSTRY
+#   parent      — gics_code of parent (null for top level)
+#
+# Reference: https://www.spglobal.com/spdji/en/landing/topic/gics/
+
+# ----- 11 top-level sectors -----
+- {gics_code: "10", name: "Energy",                 level: SECTOR, parent: null}
+- {gics_code: "15", name: "Materials",              level: SECTOR, parent: null}
+- {gics_code: "20", name: "Industrials",            level: SECTOR, parent: null}
+- {gics_code: "25", name: "Consumer Discretionary", level: SECTOR, parent: null}
+- {gics_code: "30", name: "Consumer Staples",       level: SECTOR, parent: null}
+- {gics_code: "35", name: "Health Care",            level: SECTOR, parent: null}
+- {gics_code: "40", name: "Financials",             level: SECTOR, parent: null}
+- {gics_code: "45", name: "Information Technology", level: SECTOR, parent: null}
+- {gics_code: "50", name: "Communication Services", level: SECTOR, parent: null}
+- {gics_code: "55", name: "Utilities",              level: SECTOR, parent: null}
+- {gics_code: "60", name: "Real Estate",            level: SECTOR, parent: null}
+
+# ----- Selected industry groups (level 2) -----
+- {gics_code: "1010",   name: "Energy",                          level: INDUSTRY_GROUP, parent: "10"}
+- {gics_code: "2010",   name: "Capital Goods",                   level: INDUSTRY_GROUP, parent: "20"}
+- {gics_code: "2030",   name: "Transportation",                  level: INDUSTRY_GROUP, parent: "20"}
+- {gics_code: "2510",   name: "Automobiles & Components",        level: INDUSTRY_GROUP, parent: "25"}
+- {gics_code: "2550",   name: "Consumer Discretionary Distribution & Retail", level: INDUSTRY_GROUP, parent: "25"}
+- {gics_code: "3510",   name: "Health Care Equipment & Services", level: INDUSTRY_GROUP, parent: "35"}
+- {gics_code: "3520",   name: "Pharmaceuticals, Biotechnology & Life Sciences", level: INDUSTRY_GROUP, parent: "35"}
+- {gics_code: "4010",   name: "Banks",                           level: INDUSTRY_GROUP, parent: "40"}
+- {gics_code: "4030",   name: "Insurance",                       level: INDUSTRY_GROUP, parent: "40"}
+- {gics_code: "4510",   name: "Software & Services",             level: INDUSTRY_GROUP, parent: "45"}
+- {gics_code: "4520",   name: "Technology Hardware & Equipment", level: INDUSTRY_GROUP, parent: "45"}
+- {gics_code: "4530",   name: "Semiconductors & Semiconductor Equipment", level: INDUSTRY_GROUP, parent: "45"}
+- {gics_code: "5020",   name: "Media & Entertainment",           level: INDUSTRY_GROUP, parent: "50"}
+- {gics_code: "6010",   name: "Equity Real Estate Investment Trusts (REITs)", level: INDUSTRY_GROUP, parent: "60"}
+
+# ----- Selected industries (level 3) referenced in sector_maps -----
+- {gics_code: "101010", name: "Energy Equipment & Services",     level: INDUSTRY, parent: "1010"}
+- {gics_code: "101020", name: "Oil, Gas & Consumable Fuels",     level: INDUSTRY, parent: "1010"}
+- {gics_code: "201040", name: "Electrical Equipment",            level: INDUSTRY, parent: "2010"}
+- {gics_code: "201050", name: "Industrial Conglomerates",        level: INDUSTRY, parent: "2010"}
+- {gics_code: "201060", name: "Machinery",                       level: INDUSTRY, parent: "2010"}
+- {gics_code: "203020", name: "Passenger Airlines",              level: INDUSTRY, parent: "2030"}
+- {gics_code: "203040", name: "Marine Transportation",           level: INDUSTRY, parent: "2030"}
+- {gics_code: "203050", name: "Ground Transportation",           level: INDUSTRY, parent: "2030"}
+- {gics_code: "201010", name: "Aerospace & Defense",             level: INDUSTRY, parent: "2010"}
+- {gics_code: "451020", name: "IT Services",                     level: INDUSTRY, parent: "4510"}
+- {gics_code: "451030", name: "Software",                        level: INDUSTRY, parent: "4510"}
+- {gics_code: "452020", name: "Technology Hardware, Storage & Peripherals", level: INDUSTRY, parent: "4520"}
+- {gics_code: "453010", name: "Semiconductors & Semiconductor Equipment", level: INDUSTRY, parent: "4530"}
+- {gics_code: "502010", name: "Diversified Telecommunication Services",  level: INDUSTRY, parent: "5020"}
+- {gics_code: "502030", name: "Media",                           level: INDUSTRY, parent: "5020"}
+- {gics_code: "502040", name: "Entertainment",                   level: INDUSTRY, parent: "5020"}
+- {gics_code: "502050", name: "Interactive Media & Services",    level: INDUSTRY, parent: "5020"}
+- {gics_code: "601010", name: "Equity Real Estate Investment Trusts (REITs)", level: INDUSTRY, parent: "6010"}
+- {gics_code: "601020", name: "Real Estate Management & Development", level: INDUSTRY, parent: "6010"}
+
+# ----- Selected sub-industries (level 4) -----
+- {gics_code: "10101010", name: "Oil & Gas Drilling",            level: SUB_INDUSTRY, parent: "101010"}
+- {gics_code: "10102010", name: "Integrated Oil & Gas",          level: SUB_INDUSTRY, parent: "101020"}
+- {gics_code: "10102020", name: "Oil & Gas Exploration & Production", level: SUB_INDUSTRY, parent: "101020"}
+- {gics_code: "10102030", name: "Oil & Gas Refining & Marketing", level: SUB_INDUSTRY, parent: "101020"}
+- {gics_code: "10102040", name: "Oil & Gas Storage & Transportation", level: SUB_INDUSTRY, parent: "101020"}
+- {gics_code: "20101010", name: "Aerospace & Defense",           level: SUB_INDUSTRY, parent: "201010"}
+- {gics_code: "45102010", name: "Internet Services & Infrastructure", level: SUB_INDUSTRY, parent: "451020"}
+- {gics_code: "45103010", name: "Application Software",          level: SUB_INDUSTRY, parent: "451030"}
+- {gics_code: "45103020", name: "Systems Software",              level: SUB_INDUSTRY, parent: "451030"}
+- {gics_code: "45301010", name: "Semiconductor Materials & Equipment", level: SUB_INDUSTRY, parent: "453010"}
+- {gics_code: "45301020", name: "Semiconductors",                level: SUB_INDUSTRY, parent: "453010"}
+- {gics_code: "25502020", name: "Broadline Retail",              level: SUB_INDUSTRY, parent: "2550"}
+- {gics_code: "50203010", name: "Movies & Entertainment",        level: SUB_INDUSTRY, parent: "502040"}
+- {gics_code: "50205010", name: "Cable & Satellite",             level: SUB_INDUSTRY, parent: "502030"}
+- {gics_code: "50203020", name: "Interactive Home Entertainment", level: SUB_INDUSTRY, parent: "502040"}
+- {gics_code: "50205020", name: "Interactive Media & Services",  level: SUB_INDUSTRY, parent: "502050"}

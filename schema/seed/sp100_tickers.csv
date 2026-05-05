@@ -1,0 +1,101 @@
+ticker,name,sector_gics
+AAPL,Apple Inc.,45
+ABBV,AbbVie Inc.,35
+ABT,Abbott Laboratories,35
+ACN,Accenture plc,45
+ADBE,Adobe Inc.,45
+AEP,American Electric Power,55
+AMD,Advanced Micro Devices,45
+AMGN,Amgen Inc.,35
+AMT,American Tower Corp.,60
+AMZN,Amazon.com Inc.,25
+AVGO,Broadcom Inc.,45
+AXP,American Express Co.,40
+BA,Boeing Co.,20
+BAC,Bank of America Corp.,40
+BKNG,Booking Holdings Inc.,25
+BLK,BlackRock Inc.,40
+BMY,Bristol-Myers Squibb Co.,35
+C,Citigroup Inc.,40
+CAT,Caterpillar Inc.,20
+CHTR,Charter Communications,50
+CL,Colgate-Palmolive Co.,30
+CMCSA,Comcast Corp.,50
+COF,Capital One Financial,40
+COP,ConocoPhillips,10
+COST,Costco Wholesale,30
+CRM,Salesforce Inc.,45
+CSCO,Cisco Systems Inc.,45
+CVS,CVS Health Corp.,35
+CVX,Chevron Corp.,10
+DE,Deere & Co.,20
+DHR,Danaher Corp.,35
+DIS,Walt Disney Co.,50
+DOW,Dow Inc.,15
+DUK,Duke Energy Corp.,55
+EQIX,Equinix Inc.,60
+GD,General Dynamics Corp.,20
+GE,General Electric Co.,20
+GM,General Motors Co.,25
+GOOG,Alphabet Inc. Class C,50
+GOOGL,Alphabet Inc. Class A,50
+GS,Goldman Sachs Group,40
+HD,Home Depot Inc.,25
+HON,Honeywell International,20
+IBM,IBM Corp.,45
+INTC,Intel Corp.,45
+JNJ,Johnson & Johnson,35
+JPM,JPMorgan Chase & Co.,40
+KMI,Kinder Morgan Inc.,10
+KO,Coca-Cola Co.,30
+LIN,Linde plc,15
+LLY,Eli Lilly and Co.,35
+LMT,Lockheed Martin Corp.,20
+LOW,Lowe's Companies,25
+MA,Mastercard Inc.,40
+MCD,McDonald's Corp.,25
+MDLZ,Mondelez International,30
+MDT,Medtronic plc,35
+META,Meta Platforms Inc.,50
+MMC,Marsh & McLennan Cos.,40
+MMM,3M Co.,20
+MO,Altria Group Inc.,30
+MRK,Merck & Co.,35
+MS,Morgan Stanley,40
+MSFT,Microsoft Corp.,45
+NEE,NextEra Energy Inc.,55
+NFLX,Netflix Inc.,50
+NKE,Nike Inc.,25
+NVDA,NVIDIA Corp.,45
+ORCL,Oracle Corp.,45
+OXY,Occidental Petroleum,10
+PEP,PepsiCo Inc.,30
+PFE,Pfizer Inc.,35
+PG,Procter & Gamble Co.,30
+PLD,Prologis Inc.,60
+PM,Philip Morris International,30
+PYPL,PayPal Holdings Inc.,45
+QCOM,Qualcomm Inc.,45
+RTX,RTX Corp.,20
+SBUX,Starbucks Corp.,25
+SCHW,Charles Schwab Corp.,40
+SLB,SLB,10
+SO,Southern Co.,55
+SPG,Simon Property Group,60
+SPGI,S&P Global Inc.,40
+T,AT&T Inc.,50
+TGT,Target Corp.,25
+TJX,TJX Companies Inc.,25
+TMO,Thermo Fisher Scientific,35
+TMUS,T-Mobile US Inc.,50
+TSLA,Tesla Inc.,25
+TXN,Texas Instruments Inc.,45
+UNH,UnitedHealth Group,35
+UNP,Union Pacific Corp.,20
+UPS,United Parcel Service,20
+USB,U.S. Bancorp,40
+V,Visa Inc.,40
+VZ,Verizon Communications,50
+WFC,Wells Fargo & Co.,40
+WMT,Walmart Inc.,30
+XOM,Exxon Mobil Corp.,10

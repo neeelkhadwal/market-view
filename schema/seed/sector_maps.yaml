@@ -1,0 +1,116 @@
+# Sector factor maps. 7 priority sectors per FR-19 / Stock_Factor_Graph.docx.
+# Each entry binds an :Indicator to a :Sector with one of the 6 edge families.
+# Sign + magnitude + lag_days are the edge weights; regime_conditional gates
+# the edge so the same indicator can have different impact in different regimes
+# (e.g. rates → banks is + in REFLATION, − in SLOWDOWN).
+#
+# Schema (per edge):
+#   indicator_id        — :Indicator.id (FK to indicators.yaml)
+#   edge_type           — CAUSAL | CORRELATIONAL | REFLEXIVE | AMPLIFYING |
+#                         INHIBITORY | SUBSTITUTIVE
+#   sign                — "+" | "-" (direction of equity impact)
+#   magnitude           — low | medium | high
+#   lag_days            — integer; 0 means contemporaneous
+#   regime_conditional  — list of :Regime.id; empty/[] means edge is general
+#   rationale           — short text explaining the linkage
+#
+# Top-level entry:
+#   sector_gics — :Sector.gics_code (FK to gics_sectors.yaml)
+#   name        — human label (must match the gics_sectors entry)
+#   edges       — list of edges as above
+
+- sector_gics: "10"
+  name: Energy
+  edges:
+    - {indicator_id: IND_OIL_WTI,                edge_type: CAUSAL,        sign: "+", magnitude: high,   lag_days: 0,  regime_conditional: [], rationale: "Producer revenue tracks crude price near 1:1 above marginal cost."}
+    - {indicator_id: IND_NATGAS_HH,              edge_type: CAUSAL,        sign: "+", magnitude: medium, lag_days: 0,  regime_conditional: [], rationale: "Integrated and gas-weighted producers' netback."}
+    - {indicator_id: IND_OIL_SUPPLY_DISRUPT_MBD, edge_type: CAUSAL,        sign: "+", magnitude: high,   lag_days: 1,  regime_conditional: [], rationale: "Disruption tightens balance, lifts spot and forward curve."}
+    - {indicator_id: IND_RIG_COUNT,              edge_type: REFLEXIVE,     sign: "+", magnitude: medium, lag_days: 30, regime_conditional: [], rationale: "More rigs → more supply → eventual price pressure; reflexive loop."}
+    - {indicator_id: IND_GPR_INDEX,              edge_type: AMPLIFYING,    sign: "+", magnitude: medium, lag_days: 7,  regime_conditional: [], rationale: "Geopolitical risk amplifies the oil-price → energy-equity transmission."}
+    - {indicator_id: IND_DXY,                    edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 0,  regime_conditional: [], rationale: "Stronger dollar suppresses USD-denominated commodity prices."}
+    - {indicator_id: IND_HURRICANE_GULF,         edge_type: CAUSAL,        sign: "+", magnitude: medium, lag_days: 1,  regime_conditional: [], rationale: "Gulf landfalls knock offshore production and refining offline."}
+    - {indicator_id: IND_GDP_REAL_QOQ,           edge_type: CORRELATIONAL, sign: "+", magnitude: low,    lag_days: 90, regime_conditional: [REGIME_REFLATION], rationale: "Demand-pull dominates only in expansion regimes."}
+
+- sector_gics: "40"
+  name: Financials
+  edges:
+    - {indicator_id: IND_YIELD_CURVE_2Y10Y, edge_type: CAUSAL,        sign: "+", magnitude: high,   lag_days: 60,  regime_conditional: [], rationale: "Steeper curve widens net interest margin with a lag."}
+    - {indicator_id: IND_BANK_NIM_AVG,      edge_type: REFLEXIVE,     sign: "+", magnitude: high,   lag_days: 0,   regime_conditional: [], rationale: "NIM is the dominant earnings driver; feeds back into share price."}
+    - {indicator_id: IND_HY_OAS,            edge_type: INHIBITORY,    sign: "-", magnitude: high,   lag_days: 0,   regime_conditional: [], rationale: "Credit stress flags loan-loss provision risk and capital markets revenue collapse."}
+    - {indicator_id: IND_FED_FUNDS_RATE,    edge_type: CAUSAL,        sign: "+", magnitude: medium, lag_days: 30,  regime_conditional: [REGIME_REFLATION, REGIME_GOLDILOCKS], rationale: "Higher rates lift NIM in benign growth."}
+    - {indicator_id: IND_FED_FUNDS_RATE,    edge_type: CAUSAL,        sign: "-", magnitude: medium, lag_days: 30,  regime_conditional: [REGIME_SLOWDOWN, REGIME_CRISIS], rationale: "Sign flips: in recession, high rates accelerate defaults."}
+    - {indicator_id: IND_INITIAL_CLAIMS,    edge_type: CAUSAL,        sign: "-", magnitude: medium, lag_days: 30,  regime_conditional: [], rationale: "Rising claims foreshadow consumer-credit losses."}
+    - {indicator_id: IND_REG_SHOCK_FLAG,    edge_type: CAUSAL,        sign: "-", magnitude: high,   lag_days: 1,   regime_conditional: [], rationale: "Surprise capital rules, breakups, or stress-test failures."}
+    - {indicator_id: IND_REGULATORY_INDEX,  edge_type: INHIBITORY,    sign: "-", magnitude: low,    lag_days: 365, regime_conditional: [], rationale: "Long-run compliance burden creep."}
+    - {indicator_id: IND_RRP_BALANCE,       edge_type: CORRELATIONAL, sign: "-", magnitude: low,    lag_days: 0,   regime_conditional: [], rationale: "RRP take-up draws deposits out of the banking system."}
+    - {indicator_id: IND_VIX,               edge_type: CORRELATIONAL, sign: "+", magnitude: medium, lag_days: 0,   regime_conditional: [], rationale: "Higher vol → higher trading and hedging revenue for IB-heavy banks."}
+
+- sector_gics: "45"
+  name: Information Technology
+  edges:
+    - {indicator_id: IND_REAL_RATE_10Y,         edge_type: CAUSAL,     sign: "-", magnitude: high,   lag_days: 0,  regime_conditional: [REGIME_GOLDILOCKS, REGIME_SLOWDOWN], rationale: "Long-duration cash flows discount at the real rate; classical sensitivity."}
+    - {indicator_id: IND_REAL_RATE_10Y,         edge_type: INHIBITORY, sign: "-", magnitude: low,    lag_days: 0,  regime_conditional: [REGIME_NARRATIVE_DOMINATED_AI], rationale: "Sensitivity is suppressed while AI narrative dominates multiples."}
+    - {indicator_id: IND_AI_CAPEX_NARRATIVE,    edge_type: REFLEXIVE,  sign: "+", magnitude: high,   lag_days: 0,  regime_conditional: [REGIME_NARRATIVE_DOMINATED_AI], rationale: "Hyperscaler capex narrative drives Mag-7 multiples reflexively."}
+    - {indicator_id: IND_SEMI_BOOK_TO_BILL,     edge_type: CAUSAL,     sign: "+", magnitude: medium, lag_days: 30, regime_conditional: [], rationale: "Equipment cycle leads chip revenue by ~1 quarter."}
+    - {indicator_id: IND_DXY,                   edge_type: INHIBITORY, sign: "-", magnitude: medium, lag_days: 30, regime_conditional: [], rationale: "Roughly half of large-cap tech revenue is non-USD."}
+    - {indicator_id: IND_HY_OAS,                edge_type: INHIBITORY, sign: "-", magnitude: low,    lag_days: 0,  regime_conditional: [], rationale: "Tech is investment-grade dominated; spread sensitivity is muted."}
+    - {indicator_id: IND_TAIWAN_STRAIT_TENSION, edge_type: INHIBITORY, sign: "-", magnitude: medium, lag_days: 7,  regime_conditional: [], rationale: "TSMC dependency creates concentrated supply-side tail risk."}
+    - {indicator_id: IND_CYBER_INCIDENT_COUNT,  edge_type: AMPLIFYING, sign: "+", magnitude: low,    lag_days: 30, regime_conditional: [], rationale: "Net-positive for security-software cohort within the sector."}
+    - {indicator_id: IND_REG_SHOCK_FLAG,        edge_type: CAUSAL,     sign: "-", magnitude: high,   lag_days: 1,  regime_conditional: [REGIME_NARRATIVE_DOMINATED_AI], rationale: "AI antitrust or export-control surprise hits Mag-7 hardest."}
+    - {indicator_id: IND_VIX,                   edge_type: INHIBITORY, sign: "-", magnitude: medium, lag_days: 0,  regime_conditional: [], rationale: "High-beta sector underperforms in vol spikes."}
+
+- sector_gics: "35"
+  name: Health Care
+  edges:
+    - {indicator_id: IND_REGULATORY_INDEX,        edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 365, regime_conditional: [], rationale: "Most-regulated sector; rising burden compresses operating margin."}
+    - {indicator_id: IND_REG_SHOCK_FLAG,          edge_type: CAUSAL,        sign: "-", magnitude: high,   lag_days: 1,   regime_conditional: [], rationale: "Drug-pricing executive orders, IRA negotiation expansions, MFN rules."}
+    - {indicator_id: IND_DXY,                     edge_type: INHIBITORY,    sign: "-", magnitude: low,    lag_days: 30,  regime_conditional: [], rationale: "Big pharma is global; weaker dollar helps reported revenue."}
+    - {indicator_id: IND_PANDEMIC_SEVERITY,       edge_type: CAUSAL,        sign: "+", magnitude: medium, lag_days: 30,  regime_conditional: [], rationale: "Vaccine, diagnostic, and antiviral demand surges."}
+    - {indicator_id: IND_FED_FUNDS_RATE,          edge_type: INHIBITORY,    sign: "-", magnitude: low,    lag_days: 30,  regime_conditional: [], rationale: "Biotech funding tightens; mostly hits unprofitable small-caps."}
+    - {indicator_id: IND_GDP_REAL_QOQ,            edge_type: CORRELATIONAL, sign: "+", magnitude: low,    lag_days: 90,  regime_conditional: [], rationale: "Elective procedure utilization tracks cycle weakly."}
+    - {indicator_id: IND_VIX,                     edge_type: CORRELATIONAL, sign: "+", magnitude: low,    lag_days: 0,   regime_conditional: [], rationale: "Defensive rotation flow during vol spikes."}
+    - {indicator_id: IND_GPR_INDEX,               edge_type: CORRELATIONAL, sign: "+", magnitude: low,    lag_days: 30,  regime_conditional: [], rationale: "Defensive haven characteristic in geopolitical stress."}
+    - {indicator_id: IND_ANALYST_REVISION_BREADTH, edge_type: CORRELATIONAL, sign: "+", magnitude: medium, lag_days: 0,  regime_conditional: [], rationale: "Earnings-driven sector; revision breadth is a clean signal."}
+    - {indicator_id: IND_CPI_CORE_YOY,            edge_type: CORRELATIONAL, sign: "+", magnitude: low,    lag_days: 90,  regime_conditional: [REGIME_STAGFLATION], rationale: "Pharma pricing power emerges only in sticky-inflation regimes."}
+
+- sector_gics: "20"
+  name: Industrials
+  edges:
+    - {indicator_id: IND_ISM_MANUFACTURING,    edge_type: CAUSAL,        sign: "+", magnitude: high,   lag_days: 30,  regime_conditional: [], rationale: "Most direct cyclical proxy for industrial demand."}
+    - {indicator_id: IND_GDP_REAL_QOQ,         edge_type: CORRELATIONAL, sign: "+", magnitude: medium, lag_days: 90,  regime_conditional: [], rationale: "Late-cycle confirm of order books."}
+    - {indicator_id: IND_RETAIL_SALES_MOM,     edge_type: CORRELATIONAL, sign: "+", magnitude: medium, lag_days: 30,  regime_conditional: [], rationale: "Transportation/logistics sub-industries track shipment volumes."}
+    - {indicator_id: IND_OIL_WTI,              edge_type: INHIBITORY,    sign: "-", magnitude: low,    lag_days: 30,  regime_conditional: [], rationale: "Diesel/jet fuel input cost; airlines feel it most."}
+    - {indicator_id: IND_TARIFF_RATE_AVG,      edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 90,  regime_conditional: [], rationale: "Capital-goods exporters lose on retaliation; importers on COGS."}
+    - {indicator_id: IND_GPR_INDEX,            edge_type: AMPLIFYING,    sign: "+", magnitude: medium, lag_days: 30,  regime_conditional: [], rationale: "Defense sub-industry rerates upward on heightened risk."}
+    - {indicator_id: IND_FISCAL_DEFICIT_PCT_GDP, edge_type: CAUSAL,      sign: "+", magnitude: low,    lag_days: 365, regime_conditional: [], rationale: "Larger deficit funds more defense and infrastructure orders."}
+    - {indicator_id: IND_DXY,                  edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 30,  regime_conditional: [], rationale: "Hurts US-headquartered exporters' competitiveness."}
+    - {indicator_id: IND_RIG_COUNT,            edge_type: CORRELATIONAL, sign: "+", magnitude: low,    lag_days: 30,  regime_conditional: [], rationale: "Oilfield-services equipment makers track rig count."}
+    - {indicator_id: IND_HOUSING_STARTS,       edge_type: CORRELATIONAL, sign: "+", magnitude: medium, lag_days: 30,  regime_conditional: [], rationale: "Construction-machinery demand."}
+
+- sector_gics: "25"
+  name: Consumer Discretionary
+  edges:
+    - {indicator_id: IND_RETAIL_SALES_MOM,    edge_type: CAUSAL,        sign: "+", magnitude: high,   lag_days: 0,   regime_conditional: [], rationale: "The most direct top-line read for the sector."}
+    - {indicator_id: IND_UNEMPLOYMENT_RATE,   edge_type: INHIBITORY,    sign: "-", magnitude: high,   lag_days: 30,  regime_conditional: [], rationale: "Consumer balance-sheet driver."}
+    - {indicator_id: IND_AUTO_SAAR,           edge_type: REFLEXIVE,     sign: "+", magnitude: high,   lag_days: 0,   regime_conditional: [], rationale: "Direct read for the autos sub-industry."}
+    - {indicator_id: IND_MORTGAGE_RATE_30Y,   edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 60,  regime_conditional: [], rationale: "Hits home-improvement and durable-goods retail through housing turnover."}
+    - {indicator_id: IND_OIL_WTI,             edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 7,   regime_conditional: [], rationale: "Gasoline at the pump is a discretionary tax."}
+    - {indicator_id: IND_CPI_HEADLINE_YOY,    edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 30,  regime_conditional: [], rationale: "Erodes real wages and discretionary budgets."}
+    - {indicator_id: IND_FED_FUNDS_RATE,      edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 60,  regime_conditional: [], rationale: "Auto and credit-card APRs lift; demand cools."}
+    - {indicator_id: IND_REAL_RATE_10Y,       edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 30,  regime_conditional: [REGIME_GOLDILOCKS], rationale: "High-multiple discretionary names (e.g. Amazon) carry duration risk."}
+    - {indicator_id: IND_MEME_RETAIL_FROTH,   edge_type: REFLEXIVE,     sign: "+", magnitude: low,    lag_days: 0,   regime_conditional: [REGIME_GOLDILOCKS], rationale: "Retail-options froth lifts high-short-interest discretionary names."}
+    - {indicator_id: IND_VIX,                 edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 0,   regime_conditional: [], rationale: "High-beta sector; sells off in vol spikes."}
+
+- sector_gics: "50"
+  name: Communication Services
+  edges:
+    - {indicator_id: IND_AI_CAPEX_NARRATIVE,    edge_type: REFLEXIVE,     sign: "+", magnitude: medium, lag_days: 0,   regime_conditional: [REGIME_NARRATIVE_DOMINATED_AI], rationale: "Meta and Alphabet capex are the narrative."}
+    - {indicator_id: IND_REAL_RATE_10Y,         edge_type: CAUSAL,        sign: "-", magnitude: medium, lag_days: 0,   regime_conditional: [], rationale: "Long-duration cash flows like tech, but slightly less extreme."}
+    - {indicator_id: IND_REGULATORY_INDEX,      edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 365, regime_conditional: [], rationale: "Antitrust overhang on big platforms."}
+    - {indicator_id: IND_REG_SHOCK_FLAG,        edge_type: CAUSAL,        sign: "-", magnitude: high,   lag_days: 1,   regime_conditional: [REGIME_NARRATIVE_DOMINATED_AI], rationale: "DOJ search-monopoly remedy or breakup ruling categories."}
+    - {indicator_id: IND_DXY,                   edge_type: INHIBITORY,    sign: "-", magnitude: medium, lag_days: 30,  regime_conditional: [], rationale: "Ad revenue is global; reported in USD."}
+    - {indicator_id: IND_RETAIL_SALES_MOM,      edge_type: CAUSAL,        sign: "+", magnitude: medium, lag_days: 30,  regime_conditional: [], rationale: "Retail spending drives advertiser budgets."}
+    - {indicator_id: IND_GDP_REAL_QOQ,          edge_type: CORRELATIONAL, sign: "+", magnitude: medium, lag_days: 90,  regime_conditional: [], rationale: "Cyclical advertising end-markets."}
+    - {indicator_id: IND_VIX,                   edge_type: INHIBITORY,    sign: "-", magnitude: low,    lag_days: 0,   regime_conditional: [], rationale: "Mega-cap concentration mutes vol sensitivity."}
+    - {indicator_id: IND_TAIWAN_STRAIT_TENSION, edge_type: INHIBITORY,    sign: "-", magnitude: low,    lag_days: 30,  regime_conditional: [], rationale: "Indirect via shared semiconductor exposure."}
+    - {indicator_id: IND_HY_OAS,                edge_type: INHIBITORY,    sign: "-", magnitude: low,    lag_days: 0,   regime_conditional: [], rationale: "Cable/satellite incumbents carry leverage; spread-sensitive."}

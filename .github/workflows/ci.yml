@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "phase-*"]
   pull_request:
     branches: [main]
 
@@ -51,3 +51,6 @@ jobs:
               assert s.upper().startswith(("CREATE CONSTRAINT", "CREATE INDEX")), s[:80]
           print(f"OK: {len(stmts)} statements")
           PY
+
+      - name: Validate static seed cross-references
+        run: uv run market-view seed validate
