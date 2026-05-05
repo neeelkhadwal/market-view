@@ -53,6 +53,24 @@ class LLMSettings(BaseSettings):
     ollama_base_url: str = "http://localhost:11434"
 
 
+class IngestionSettings(BaseSettings):
+    """Data-source credentials and backfill knobs.
+
+    Backfill window is consulted by every adapter on cold-start (when the target
+    table holds no prior observation); incremental runs ignore it and resume
+    from max(existing_ts) + 1 step. See ADR-0003.
+    """
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    fred_api_key: str | None = None
+    sec_user_agent: str = "market-view/0.0.1 (replace-me@example.com)"
+    backfill_start_indicators: str = "2000-01-01"
+    backfill_start_prices: str = "2000-01-01"
+    edgar_request_per_second: float = 8.0  # SEC fair-use cap is 10/s
+    fred_request_per_minute: float = 100.0  # SEC fair-use cap is 120/min
+
+
 class AppSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -63,6 +81,7 @@ class AppSettings(BaseSettings):
     postgres: PostgresSettings = Field(default_factory=PostgresSettings)
     s3: S3Settings = Field(default_factory=S3Settings)
     llm: LLMSettings = Field(default_factory=LLMSettings)
+    ingestion: IngestionSettings = Field(default_factory=IngestionSettings)
 
 
 @lru_cache(maxsize=1)

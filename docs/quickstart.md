@@ -22,16 +22,25 @@ cp .env.example .env
 uv sync                           # or: pip install -e ".[dev]"
 
 # 4. Apply schema constraints to the empty Neo4j
-python -m kg.bootstrap
+market-view bootstrap              # CREATE CONSTRAINT / INDEX in Neo4j
+market-view pg-bootstrap           # Timescale hypertables + EDGAR archives in Postgres
 
 # 5. Load the static seed (sectors, regimes, indicators, S&P 100, sector maps)
 market-view seed validate          # parse + cross-ref check, no DB needed
 market-view seed apply             # MERGE everything into Neo4j (idempotent)
 
-# 6. Verify
+# 6. (Optional) Pull live data — needs FRED_API_KEY and a SEC_USER_AGENT in .env
+market-view ingest tickers         # EDGAR ticker → CIK resolution
+market-view ingest filings         # 10-K / 10-Q / 8-K / DEF 14A index
+market-view ingest fred            # ~30 indicators with FRED:* sources
+market-view ingest prices          # daily OHLCV (cold-start: ~600k rows from 2000-01-01)
+# or in one shot:
+# market-view ingest all
+
+# 7. Verify
 pytest -m "not integration"
 
-# 7. Start the API
+# 8. Start the API
 uvicorn api.main:app --reload
 # → http://localhost:8000/health
 # → http://localhost:7474           Neo4j browser (neo4j / changeme-local-only)
